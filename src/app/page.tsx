@@ -1,7 +1,23 @@
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import OmeniSection from "@/components/OmeniSection";
+import ProjektiSection from "@/components/ProjektiSection";
+import VestineSection from "@/components/VestineSection";
+import KontaktSection from "@/components/KontaktSection";
+import Footer from "@/components/Footer";
+
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <p className="text-lg">milandjumic.dev — portfolio in progress</p>
-    </div>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <OmeniSection />
+        <ProjektiSection />
+        <VestineSection />
+        <KontaktSection />
+      </main>
+      <Footer />
+    </>
   );
 }

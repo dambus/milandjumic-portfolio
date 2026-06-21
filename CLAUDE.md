@@ -9,7 +9,12 @@ Lični portfolio sajt za Milana, web developera. Cilj: vizuelno upečatljiv, pro
 - **Supabase** (ako zatreba backend deo — npr. contact forma, view counter, CMS-lite za projekte; ne uvoditi dok ne postoji konkretna potreba)
 - Deploy: Vercel (pretpostavka, potvrditi)
 
-## Custom skillovi (instalirani u /mnt/skills/user/)
+## Custom skillovi
+Source of truth: `.agents/skills/` (projektni, vidljiv Codex-u preko AGENTS.md konvencije)
+Takođe kopirani u: `C:\Users\milan\.claude\skills\` (globalna lokacija, vidljiva Claude Code-u na celoj mašini, ne samo ovom projektu)
+
+Ako se skillovi ažuriraju, ažurirati na oba mesta ili ponovo kopirati iz `.agents/skills/` u globalni folder.
+
 Koristiti ih dosledno, ne ad-hoc:
 
 - **`design-taste-frontend`** — primarni dizajn/taste skill. Diktira layout odluke, spacing, tipografiju, komponentnu arhitekturu. Uvek konsultovati pre nego što se piše UI kod.
@@ -22,10 +27,34 @@ Redosled rada: **brandkit (identitet) → design-taste-frontend (struktura/taste
 - Domen/identitet: **milandjumic.dev** (Milan je vlasnik domena i hostinga)
 - Brand kit (logo, paleta, tipografski sistem) se gradi oko ovog imena — ulaz za `brandkit` skill
 
+### Brand spec — FINALIZOVAN
+- **Logo koncept**: `</>` code-bracket monogram sa dijagonalnim slash-om i highlighter potezom. Personal logika: slash lebdi između breketa bez dodira (asocijacija na M/m), highlight seče slash i dodiruje gornji krak desnog breketa (asocijacija na Đ). Bazirano na Milanovom starijem dizajnu, rekonstruisano u SVG-u i prebojeno na brand paletu.
+- Fajl: `/brand/logo-mark.svg` (samostalan mark, viewBox 0 0 220 220)
+- Nije pixel-perfect/finalno doteran — po potrebi (ručno ili kroz dalje promptove) može se fino podešavati ugao/pozicija elemenata, ali je trenutna verzija prihvaćena kao dovoljno dobra za nastavak rada
+- **Paleta** (Tailwind v4 @theme):
+  - `base-900 #0D0D0F` (pozadina), `base-800 #131318` (panel), `base-700 #1C1C24` (elevated), `base-600 #2A2A36` (border)
+  - `neutral-100 #F0F0E8` (tekst, koristi se i za breketa/slash u logu), `neutral-400 #8A8A9A` (sekundarni tekst)
+  - `accent-500 #00C8C8` (primarni accent — cyan, koristi se i za highlight u logu), `accent-400 #33D6D6` (hover), `accent-900 #001F1F` (tint bg)
+- **Tipografija**: Space Grotesk (display/wordmark/naslovi, weight 500 za wordmark) + JetBrains Mono (kod/skill tagovi/terminal cues)
+- **Tagline**: "Kod kao temelj, automatizacija kao alat."
+
 ## Arhitektura sajta
 - **Single-page** (scroll-based), sa tranzicijama i animacijama — ali *smisleno i tehnički precizno*, ne efekat radi efekta. Svaka animacija treba da ima funkcionalni razlog (signalizira hijerarhiju, vodi pažnju, daje feedback), ne da bude dekoracija.
 - **Projekti**: na single-page-u ide pregled/grid sa karticama (placeholder kartice za sada — sadržaj ubacujemo naknadno)
 - Pojedinačni projekti će **eventualno** dobiti svoje zasebne stranice (project overview rute, npr. `/projects/[slug]`) — ne graditi sad, ali ostaviti strukturu (routing, data model) otvorenu za to da se lako doda kasnije bez refaktora
+
+## Jezik sadržaja sajta
+- **Primarni jezik: srpski** (latinica) — hero, about, project opisi, kontakt, sve user-facing tekstove
+- Engleska verzija: **opciono, kasnije** — ne graditi i18n strukturu unapred, ali ne praviti ni odluke u kodu koje bi to otežale (npr. hardkodovan tekst direktno u JSX je OK za sada, samo ne mešati jezike unutar iste sekcije)
+- Pažnja na dijakritike u kodu: "Đumić" itd. — UTF-8 svuda, bez transliteracije (ne "Dj", nego "Đ") u meta tagovima, alt tekstovima, naslovima
+- Fontovi moraju podržavati srpsku latinicu (č, ć, š, ž, đ) — provereno: Space Grotesk i JetBrains Mono pokrivaju Latin Extended-A / srpski latinica set
+
+## Image generation — workflow napomena
+`imagegen-frontend-web` i vizuelni deo `brandkit` skilla **ne rade u Claude Code CLI** okruženju (nema native image generation tamo). Workflow:
+1. Brief/spec se pravi kroz skill (tekstualni deo radi i u Claude Code-u — paleta, fontovi, koncept)
+2. Sama slika/vektor se generiše ovde, u Claude.ai chatu, sa istim brief-om
+3. Gotov fajl se ručno snima u projekat (npr. `/brand/logo-mark.svg`)
+Ne očekivati da Claude Code sam proizvede finalne PNG/SVG vizuale — samo spec i kod koji ih koristi.
 
 ## Sadržajna struktura (single-page sekcije)
 - Hero / intro
@@ -53,7 +82,10 @@ Redosled rada: **brandkit (identitet) → design-taste-frontend (struktura/taste
 - [x] Brend/domen potvrđen (milandjumic.dev), arhitektura (single-page) odlučena
 - [x] Lokalni repo inicijalizovan
 - [x] Next.js + Tailwind setup
-- [ ] Brand identitet (brandkit) — logo, paleta
-- [ ] Struktura stranica / komponenti (uključujući routing skelu za buduće `/projects/[slug]`)
-- [ ] Sadržaj (copy, placeholder projekti za prikaz)
+- [x] Brand identitet (brandkit) — logo, paleta, tipografija, tagline — gotovo
+- [x] Struktura stranica / komponenti (uključujući routing skelu za buduće `/projects/[slug]`)
+- [x] Sadržaj — O meni (prava biografija) i Projekti (AIsistent + Comita Technics, real linkovi) gotovi
+- [ ] Kontakt sekcija — pravi linkovi (GitHub, LinkedIn, email) — trenutno placeholder
+- [ ] Odluka: dodatni image generation prolaz (imagegen-frontend-web) ili sajt ostaje čisto tipografski/grafički bez foto/ilustracija
 - [ ] Supabase integracija (ako se odluči)
+- [ ] Deploy priprema (Vercel + povezivanje milandjumic.dev domena)
